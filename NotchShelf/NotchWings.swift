@@ -186,7 +186,7 @@ final class NotchWings {
             panel.hasShadow = false
             panel.hidesOnDeactivate = false
             panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
-            panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+            panel.collectionBehavior = [.canJoinAllSpaces, .canJoinAllApplications, .fullScreenAuxiliary, .stationary, .ignoresCycle]
             let view = NSHostingView(rootView: WingFace(playback: playback, selection: selection, usage: usage, isLeft: isLeft, expanded: false,
                                                         activate: activate))
             view.sizingOptions = []
@@ -235,7 +235,7 @@ final class NotchWings {
         for (panel, isLeft) in [(left, true), (right, false)] {
             let space = isLeft ? notch.minX - band.minX : band.maxX - notch.maxX
             let items = preferences.layout.items(isLeft ? .left : .right)
-            let hasControl = !menuBarHidden && space >= Self.controlWidth && !items.isEmpty
+            let hasControl = space >= Self.controlWidth && !items.isEmpty
             let selection = isLeft ? leftSelection : rightSelection
             selection.configure(hasControl ? items : [])
             guard expanded || hasControl else {

@@ -190,7 +190,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.level = .statusBar
         window.hidesOnDeactivate = false
         window.isReleasedWhenClosed = false
-        window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+        window.collectionBehavior = [.canJoinAllSpaces, .canJoinAllApplications, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         window.contentView = NSHostingView(rootView: ShelfView(model: model, playback: playback, notchWidth: anchor.trigger.width, openHeight: anchor.panel.height, openSettings: { [weak self] in self?.openSettings() }) { [weak self] in
             self?.openPermissionSettings()
         })
